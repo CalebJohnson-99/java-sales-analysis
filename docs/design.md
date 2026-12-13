@@ -53,3 +53,8 @@ Reservations are saved in `data/reservations.txt` with one seat per line using a
 
 Format: `seatId|row|category|price|reserved|customerName`
 
+## Exception Handling
+  `FileNotFoundException`: If `data/reservations.txt` doesn't exist on startup, catch it, start with all 30 seats open, and show a status message.
+  `NumberFormatException`: If a row or price value in the file isn't a valid number, skip that line and show a warning dialog.
+  Malformed Records: If a line is missing fields, has an invalid seat ID, or is marked reserved with no customer name, skip the line and warn the user.
+  `IOException`: If reading or writing the file fails, catch it and show an error dialog so the user knows the file wasn't saved.
